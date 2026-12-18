@@ -1,0 +1,26 @@
+# Scala / sbt / scala-cli
+.bsp/
+.bloop/
+.scala-build/
+.metals/
+target/
+project/target/
+project/project/
+*.class
+*.log
+*.jar
+
+# macOS / OS
+.DS_Store
+Thumbs.db
+
+# IDE / Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Temp / Scratch
+tmp/
+*.tmp
+ARCHITECTURE.md

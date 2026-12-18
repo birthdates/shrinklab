@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Install scala-cli
+        uses: VirtusLab/scala-cli-setup@main
+
+      - name: Compile
+        run: scala-cli compile .
+
+      - name: Run unit tests
+        run: scala-cli test .
+
+      - name: Run CLI demo smoke check
+        run: scala-cli run . -- --demo-cli

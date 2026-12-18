@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShrinkLab — Property-Based Shrink-Tree Studio</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo-mark">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <circle cx="6" cy="6" r="3" fill="#ff6b6b"/>
+            <circle cx="18" cy="12" r="3" fill="#f59e0b"/>
+            <circle cx="6" cy="18" r="3.5" fill="#10b981"/>
+            <path d="M8.5 7.5L15.5 10.8M15.5 13.2L8.8 16.5" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1>ShrinkLab</h1>
+          <span class="subtitle">Scala 3 Property-Based Shrink-Tree Studio</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <label class="ctrl-group">
+          <span>Seed (Hex / Int)</span>
+          <input id="seedInput" type="text" value="0x5f3759df00001a2b" spellcheck="false" />
+        </label>
+        <label class="ctrl-group narrow">
+          <span>Samples</span>
+          <input id="testsInput" type="number" min="10" max="2000" step="10" value="200" />
+        </label>
+        <button id="randomSeedBtn" class="btn secondary" title="Randomize 64-bit seed">Randomize</button>
+        <button id="runBtn" class="btn primary">Run Property</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar">
+        <div class="sidebar-header">Property Suites</div>
+        <div id="suiteList" class="suite-list"></div>
+      </aside>
+
+      <main class="main">
+        <section class="hero-card">
+          <div>
+            <div class="meta-row">
+              <span id="suiteCategory" class="badge category">Algorithms</span>
+              <span id="statusBadge" class="badge failing">FAILING</span>
+              <span id="durationText" class="muted">0.00 ms</span>
+            </div>
+            <h2 id="suiteName">Buggy Sort Ordering</h2>
+            <p id="suiteDesc" class="desc">Loading suite…</p>
+          </div>
+          <div class="counterexample-box" id="ceBox">
+            <div class="ce-row">
+              <span class="ce-label">Initial</span>
+              <code id="initialCe">—</code>
+            </div>
+            <div class="ce-arrow">↓ shrunk</div>
+            <div class="ce-row minimal">
+              <span class="ce-label">Minimal</span>
+              <code id="minimalCe">—</code>
+            </div>
+          </div>
+        </section>
+
+        <section class="kpis">
+          <div class="kpi">
+            <span class="kpi-label">Tests Run</span>
+            <span class="kpi-value" id="kpiTests">0</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label">Shrink Steps</span>
+            <span class="kpi-value" id="kpiShrinks">0</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label">Candidates Explored</span>
+            <span class="kpi-value" id="kpiCandidates">0</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label">Size Reduction</span>
+            <span class="kpi-value accent" id="kpiReduction">0%</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label">Generator Entropy</span>
+            <span class="kpi-value" id="kpiEntropy">0.00 bits</span>
+          </div>
+        </section>
+
+        <div class="tabs">
+          <button class="tab active" data-tab="tree">Shrink Tree Trace</button>
+          <button class="tab" data-tab="dist">Distribution &amp; Coverage</button>
+        </div>
+
+        <section id="tab-tree" class="panel active">
+          <div class="tree-layout">
+            <div class="tree-canvas-wrap">
+              <div class="legend">
+                <span><i class="dot root"></i> Root Failure</span>
+                <span><i class="dot shrunk"></i> Shrunk Failure</span>
+                <span><i class="dot minimal"></i> Minimal</span>
+                <span><i class="dot passed"></i> Passed (Pruned)</span>
+              </div>
+              <div id="treeList" class="tree-list"></div>
+            </div>
+            <div class="inspector">
+              <h3>Node Inspector</h3>
+              <div id="inspectorBody" class="inspector-body">
+                Select any node in the shrink trace to inspect its counterexample, size metric, and reduction rule.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="tab-dist" class="panel">
+          <div class="dist-grid">
+            <div class="card">
+              <h3>Value Size / Quadrant Histogram</h3>
+              <div id="histogramChart" class="chart-area"></div>
+            </div>
+            <div class="card">
+              <h3>Edge-Case Hit Rates</h3>
+              <div id="edgeCaseList" class="edge-list"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
